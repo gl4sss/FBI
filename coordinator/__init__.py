@@ -1,1 +1,0 @@
-"""Integrated firmware analysis coordinator."""

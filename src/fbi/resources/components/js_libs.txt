@@ -1,0 +1,22 @@
+# 알려진 공개 자바스크립트 라이브러리.
+# 한 줄에 `cdnjs의 이름 <탭> npm의 이름 <탭> 이름 <탭> 파일 이름을 읽는 정규식 <탭> 머리 주석을 읽는 정규식`.
+# 정규식의 첫 번째로 잡힌 묶음이 버전이다. 파일 이름과 머리 주석 가운데 하나만 맞아도 된다.
+jquery	jquery	jQuery	^jquery[-.](\d+\.\d+(?:\.\d+)?)(?:\.min|\.slim)*\.js$	jQuery (?:JavaScript Library )?v(\d+\.\d+(?:\.\d+)?)
+jquery-migrate	jquery-migrate	jQuery Migrate	^jquery-migrate[-.](\d+\.\d+\.\d+)(?:\.min)?\.js$	jQuery Migrate (?:- )?v(\d+\.\d+\.\d+)
+jqueryui	jquery-ui	jQuery UI	^jquery-ui[-.](\d+\.\d+\.\d+)(?:\.custom)?(?:\.min)?\.js$	jQuery UI (?:- )?v(\d+\.\d+\.\d+)
+bootstrap	bootstrap	Bootstrap	^bootstrap[-.](\d+\.\d+\.\d+)(?:\.bundle)?(?:\.min)?\.js$	Bootstrap v(\d+\.\d+\.\d+)
+angular.js	angular	AngularJS	^angular[-.](\d+\.\d+\.\d+)(?:\.min)?\.js$	AngularJS v(\d+\.\d+\.\d+)
+vue	vue	Vue.js	^vue[-.](\d+\.\d+\.\d+)(?:\.min)?\.js$	Vue\.js v(\d+\.\d+\.\d+)
+lodash.js	lodash	Lodash	^lodash[-.](\d+\.\d+\.\d+)(?:\.min)?\.js$	(?:lodash|Lodash) (\d+\.\d+\.\d+)
+underscore.js	underscore	Underscore.js	^underscore[-.](\d+\.\d+\.\d+)(?:-min|\.min)?\.js$	Underscore\.js (\d+\.\d+\.\d+)
+backbone.js	backbone	Backbone.js	^backbone[-.](\d+\.\d+\.\d+)(?:-min|\.min)?\.js$	Backbone\.js (\d+\.\d+\.\d+)
+moment.js	moment	Moment.js	^moment[-.](\d+\.\d+\.\d+)(?:\.min)?\.js$	(?:version|moment\.js version) ?: ?(\d+\.\d+\.\d+)
+d3	d3	D3	^d3[-.]v?(\d+\.\d+\.\d+)(?:\.min)?\.js$	// https://d3js\.org v(\d+\.\d+\.\d+)
+knockout	knockout	Knockout	^knockout[-.](\d+\.\d+\.\d+)(?:\.min)?\.js$	Knockout JavaScript library v(\d+\.\d+\.\d+)
+handlebars.js	handlebars	Handlebars	^handlebars[-.]v?(\d+\.\d+\.\d+)(?:\.min)?\.js$	handlebars v(\d+\.\d+\.\d+)
+mustache.js	mustache	mustache.js	^mustache[-.](\d+\.\d+\.\d+)(?:\.min)?\.js$	
+prototype	prototype	Prototype	^prototype[-.](\d+\.\d+\.\d+(?:\.\d+)?)\.js$	Prototype JavaScript framework, version (\d+\.\d+\.\d+(?:\.\d+)?)
+mootools	mootools	MooTools	^mootools[-.](?:core-)?(\d+\.\d+\.\d+).*\.js$	
+dojo	dojo	Dojo	^dojo[-.](\d+\.\d+\.\d+)\.js$	
+crypto-js	crypto-js	CryptoJS	^crypto-js[-.](\d+\.\d+\.\d+)(?:\.min)?\.js$	
+jsencrypt	jsencrypt	JSEncrypt	^jsencrypt[-.](\d+\.\d+\.\d+)(?:\.min)?\.js$	

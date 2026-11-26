@@ -1,0 +1,62 @@
+[project]
+name = "fbi-analyzer"
+version = "3.0.0"
+description = "FBI (Firmware Binary Inspector): 펌웨어에서 검토할 파일을 고르고, 고른 코드를 LLM이 전수 검토하는 정적 분석 시스템"
+readme = "README.md"
+requires-python = ">=3.13"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+keywords = ["security", "static-analysis", "firmware", "embedded", "llm", "vulnerability-research"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Information Technology",
+    "Operating System :: MacOS",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Security",
+]
+dependencies = [
+    "typer>=0.12",
+    "pydantic>=2.9",
+    "jsbeautifier>=1.15",
+    "tree-sitter>=0.25",
+    "tree-sitter-javascript>=0.25",
+    "flask>=3.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+    "ruff>=0.6",
+]
+
+[project.scripts]
+fbi = "fbi.cli:app"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/fbi"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+# 프롬프트의 문장은 줄을 임의로 끊지 않는다.
+"src/fbi/extract/triage.py" = ["E501"]
+"src/fbi/review/prompt.py" = ["E501"]
+"src/fbi/escalate/prompt.py" = ["E501"]
+"src/fbi/report/prompt.py" = ["E501"]
+"src/fbi/report/group.py" = ["E501"]
+"src/fbi/report/query_check.py" = ["E501"]

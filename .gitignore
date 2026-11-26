@@ -1,19 +1,57 @@
-# Python and local environments
-.DS_Store
-__pycache__/
-*.py[cod]
-.pytest_cache/
-.mypy_cache/
-.ruff_cache/
-.venv/
-venv/
-.env
-.env.*
-!.env.example
-external_tools.json
-tool_catalog.json
+# ============================================================
+# 분석 대상과 분석 산출물은 커밋하지 않음
+# ============================================================
 
-# Local analysis sessions and generated output
+# 분석 프로젝트 디렉터리 (설정, 상태 저장소, 증적 묶음, 꺼내 둔 APK)
+/projects/
+/workspace/
+
+# 분석 대상 펌웨어와 그 안에서 나온 파일
+/firmware/
+*.bin
+*.img
+*.fw
+*.rom
+*.trx
+*.chk
+*.ubi
+*.squashfs
+*.sqsh
+*.dat
+*.hex
+*.elf
+*.so
+*.ko
+*.apk
+*.dex
+*.zip
+*.deb
+*.ipk
+
+# 로컬 데이터 (참조 해시 목록, 알려진 취약점 데이터, 평가용 펌웨어와 정답)
+/data/
+
+# 상태 저장소
+*.sqlite
+*.sqlite3
+*.db
+*.db-wal
+*.db-shm
+*.sqlite-wal
+*.sqlite-shm
+
+# 디컴파일 도구가 만드는 파일 (IDA, Ghidra)
+*.i64
+*.idb
+*.id0
+*.id1
+*.id2
+*.nam
+*.til
+*.gpr
+*.rep/
+
+# FBI 2.1이 만들던 로컬 산출물
 /sessions/
 /lab_environments/
 /report/
@@ -21,19 +59,56 @@ tool_catalog.json
 /poc/
 /poc_artifacts/
 /kill_chain_artifacts/
+tool_catalog.json
+external_tools.json
 
-# Local tools, machine settings, and third-party archives
-/firmware/
+# ============================================================
+# 로컬 설정과 비밀값
+# ============================================================
+.env
+.env.*
+!.env.example
+*.local.toml
+*.local.json
 /.codex/
-/.vscode/
 /ida_mcp_setting
-/jadx-mcp-server/
-/pibackup.zip
-*.bin
-*.dat
-*.zip
-*.deb
-*.elf
-*.hex
-*.img
-*.apk
+
+# ============================================================
+# 로그
+# ============================================================
+/logs/
+*.log
+
+# ============================================================
+# Python
+# ============================================================
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.python-version
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# ============================================================
+# 운영체제와 편집기
+# ============================================================
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*~
+
+# ============================================================
+# 내부 문서
+# ============================================================
+/docs/

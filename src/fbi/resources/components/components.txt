@@ -1,0 +1,98 @@
+# 알려진 공개 구성요소의 파일 이름 (SCP-13).
+# 한 줄에 `이름 패턴 <탭> 이름 <탭> CPE의 vendor:product (없으면 -) <탭> 버전을 읽는 정규식 (없어도 된다)`.
+# 패턴에는 * 를 쓸 수 있고, 파일의 이름(경로 제외)에 견준다. 정규식의 첫 번째로 잡힌 묶음이 버전이다.
+# 여기에 이름이 있다고 해서 검토에서 빠지지는 않는다. 참조 해시와 일치할 때만 그대로 쓴 것으로 보고
+# 제외하며, 그렇지 않으면 이 정보를 근거로 붙여 범위 선정에 넘긴다.
+busybox	BusyBox	busybox:busybox	BusyBox v(\d+\.\d+(?:\.\d+)?)
+dropbear	Dropbear SSH	dropbear_ssh_project:dropbear_ssh	SSH-2\.0-dropbear_(\d{4}\.\d+)|Dropbear (?:sshd |SSH client )?v(\d{4}\.\d+)
+dropbearmulti	Dropbear SSH	dropbear_ssh_project:dropbear_ssh	SSH-2\.0-dropbear_(\d{4}\.\d+)|Dropbear (?:sshd |SSH client )?v(\d{4}\.\d+)
+dbclient	Dropbear SSH	dropbear_ssh_project:dropbear_ssh	SSH-2\.0-dropbear_(\d{4}\.\d+)
+sshd	OpenSSH	openbsd:openssh	OpenSSH_(\d+\.\d+(?:p\d+)?)
+ssh	OpenSSH	openbsd:openssh	OpenSSH_(\d+\.\d+(?:p\d+)?)
+dnsmasq	dnsmasq	thekelleys:dnsmasq	dnsmasq-(\d+\.\d+(?:\.\d+)?)
+libcrypto.so*	OpenSSL	openssl:openssl	OpenSSL (\d+\.\d+\.\d+[a-z]*) 
+libssl.so*	OpenSSL	openssl:openssl	OpenSSL (\d+\.\d+\.\d+[a-z]*) 
+openssl	OpenSSL	openssl:openssl	OpenSSL (\d+\.\d+\.\d+[a-z]*) 
+libmbedtls.so*	Mbed TLS	arm:mbed_tls	(?:mbed TLS|Mbed TLS) (\d+\.\d+\.\d+)
+libmbedcrypto.so*	Mbed TLS	arm:mbed_tls	(?:mbed TLS|Mbed TLS) (\d+\.\d+\.\d+)
+libwolfssl.so*	wolfSSL	wolfssl:wolfssl	
+libcurl.so*	curl	haxx:libcurl	libcurl/(\d+\.\d+\.\d+)
+curl	curl	haxx:curl	curl/(\d+\.\d+\.\d+)|libcurl/(\d+\.\d+\.\d+)
+wget	GNU Wget	gnu:wget	Wget/(\d+\.\d+(?:\.\d+)?)
+lighttpd	lighttpd	lighttpd:lighttpd	lighttpd/(\d+\.\d+\.\d+)
+nginx	nginx	f5:nginx	nginx/(\d+\.\d+\.\d+)
+uhttpd	uHTTPd	-	
+mini_httpd	mini_httpd	acme:mini_httpd	mini_httpd/(\d+\.\d+)
+thttpd	thttpd	acme:thttpd	thttpd/(\d+\.\d+[a-z]?)
+boa	Boa	boa:boa	Boa/(\d+\.\d+\.\d+)
+goahead	GoAhead	embedthis:goahead	GoAhead-(?:Webs|http)/(\d+\.\d+\.\d+)
+hostapd	hostapd	w1.fi:hostapd	hostapd v(\d+\.\d+(?:\.\d+)?)
+wpa_supplicant	wpa_supplicant	w1.fi:wpa_supplicant	wpa_supplicant v(\d+\.\d+(?:\.\d+)?)
+miniupnpd	MiniUPnPd	miniupnp_project:miniupnpd	MiniUPnPd/(\d+\.\d+(?:\.\d+)?)
+pppd	pppd	point-to-point_protocol_project:point-to-point_protocol	
+xtables-multi	iptables	netfilter:iptables	iptables v(\d+\.\d+\.\d+)
+iptables	iptables	netfilter:iptables	iptables v(\d+\.\d+\.\d+)
+libxtables.so*	iptables	netfilter:iptables	
+libip4tc.so*	iptables	netfilter:iptables	
+libip6tc.so*	iptables	netfilter:iptables	
+smbd	Samba	samba:samba	
+nmbd	Samba	samba:samba	
+vsftpd	vsftpd	vsftpd_project:vsftpd	vsFTPd (\d+\.\d+\.\d+)|vsftpd: version (\d+\.\d+\.\d+)
+proftpd	ProFTPD	proftpd:proftpd	ProFTPD (\d+\.\d+\.\d+[a-z]?)
+ntpd	NTP	-	
+snmpd	Net-SNMP	net-snmp:net-snmp	NET-SNMP version:?\s+(\d+\.\d+(?:\.\d+)?)
+libnetsnmp*.so*	Net-SNMP	net-snmp:net-snmp	
+tcpdump	tcpdump	tcpdump:tcpdump	
+libpcap.so*	libpcap	tcpdump:libpcap	libpcap version (\d+\.\d+\.\d+)
+libz.so*	zlib	zlib:zlib	(?:deflate|inflate) (\d+\.\d+\.\d+(?:\.\d+)?) Copyright
+libxml2.so*	libxml2	xmlsoft:libxml2	
+libexpat.so*	Expat	libexpat_project:libexpat	expat_(\d+\.\d+\.\d+)
+libjson-c.so*	json-c	json-c:json-c	
+libsqlite3.so*	SQLite	sqlite:sqlite	
+libpcre*.so*	PCRE	pcre:pcre	
+libpng*.so*	libpng	libpng:libpng	libpng version (\d+\.\d+\.\d+)
+libjpeg.so*	libjpeg	ijg:libjpeg	
+libevent*.so*	libevent	libevent_project:libevent	
+libreadline.so*	GNU Readline	gnu:readline	
+libncurses*.so*	ncurses	gnu:ncurses	
+liblua*.so*	Lua	lua:lua	Lua (\d+\.\d+\.\d+)
+lua	Lua	lua:lua	Lua (\d+\.\d+\.\d+)
+libnl*.so*	libnl	-	
+libiw.so*	Wireless Tools	-	
+iwconfig	Wireless Tools	-	
+iwpriv	Wireless Tools	-	
+iw	iw	-	
+ip	iproute2	iproute2_project:iproute2	
+tc	iproute2	iproute2_project:iproute2	
+brctl	bridge-utils	-	
+ebtables	ebtables	netfilter:ebtables	
+ethtool	ethtool	-	
+libuClibc*.so*	uClibc	uclibc:uclibc	
+ld-uClibc*.so*	uClibc	uclibc:uclibc	
+ld-musl-*.so*	musl	musl-libc:musl	
+libc.so*	C 표준 라이브러리	-	
+libm.so*	C 표준 라이브러리	-	
+libdl.so*	C 표준 라이브러리	-	
+librt.so*	C 표준 라이브러리	-	
+libpthread.so*	C 표준 라이브러리	-	
+libresolv.so*	C 표준 라이브러리	-	
+libnsl.so*	C 표준 라이브러리	-	
+libutil.so*	C 표준 라이브러리	-	
+libcrypt.so*	C 표준 라이브러리	-	
+ld-linux*.so*	C 표준 라이브러리	-	
+ld.so*	C 표준 라이브러리	-	
+libgcc_s.so*	GCC 런타임	-	
+libstdc++.so*	GNU C++ 표준 라이브러리	-	
+libatomic.so*	GCC 런타임	-	
+libubox.so*	OpenWrt 기반 라이브러리	-	
+libubus.so*	OpenWrt 기반 라이브러리	-	
+libuci.so*	OpenWrt 기반 라이브러리	-	
+libblobmsg_json.so*	OpenWrt 기반 라이브러리	-	
+libjson_script.so*	OpenWrt 기반 라이브러리	-	
+ubusd	OpenWrt 기반 서비스	-	
+procd	OpenWrt 기반 서비스	-	
+netifd	OpenWrt 기반 서비스	-	
+rpcd	OpenWrt 기반 서비스	-	
+logd	OpenWrt 기반 서비스	-	
+uci	OpenWrt 기반 서비스	-	
+opkg	opkg	-	

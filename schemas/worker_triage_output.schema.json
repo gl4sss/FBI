@@ -1,0 +1,68 @@
+{
+  "$defs": {
+    "TriageCategory": {
+      "enum": [
+        "벤더 자체 코드",
+        "수정된 공개 구성요소",
+        "공개 구성요소",
+        "설정·계정·키",
+        "자료",
+        "기타"
+      ],
+      "title": "TriageCategory",
+      "type": "string"
+    },
+    "TriageChoice": {
+      "enum": [
+        "검토",
+        "제외"
+      ],
+      "title": "TriageChoice",
+      "type": "string"
+    },
+    "TriageDecision": {
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "$ref": "#/$defs/TriageCategory"
+        },
+        "decision": {
+          "$ref": "#/$defs/TriageChoice"
+        },
+        "file_id": {
+          "minLength": 1,
+          "title": "File Id",
+          "type": "string"
+        },
+        "reason": {
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "file_id",
+        "decision",
+        "category",
+        "reason"
+      ],
+      "title": "TriageDecision",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "decisions": {
+      "items": {
+        "$ref": "#/$defs/TriageDecision"
+      },
+      "title": "Decisions",
+      "type": "array"
+    }
+  },
+  "required": [
+    "decisions"
+  ],
+  "title": "TriageOutput",
+  "type": "object"
+}
